@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Билет №8 — История Узбекистана, 11 класс</title>
+  <style>
+    :root{
+      --bg:#f6f6f7;
+      --card:#ffffff;
+      --text:#222;
+      --muted:#666;
+      --line:#d9d9dd;
+      --soft:#efeff1;
+      --accent:#2e2e2e;
+      --ok:#e9f5ea;
+      --ok-line:#8fb89a;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+      --r-xl:26px;
+      --r-lg:18px;
+      --r-md:14px;
+      --max:1200px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-text-size-adjust:100%;
+      overflow-x:hidden;
+    }
+
+    button,input,textarea,select{font:inherit}
+    a{color:inherit}
+
+    .container{
+      width:min(var(--max), calc(100% - 28px));
+      margin:0 auto;
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(246,246,247,.92);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(0,0,0,.06);
+      padding-top:env(safe-area-inset-top);
+    }
+
+    .topbar-inner{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      gap:14px;
+      align-items:center;
+      padding:14px 0;
+    }
+
+    .brand small{
+      display:block;
+      color:var(--muted);
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      margin-bottom:6px;
+    }
+
+    .brand h1{
+      margin:0;
+      font-size:clamp(28px,4vw,42px);
+      line-height:1.05;
+      letter-spacing:-.03em;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:flex-end;
+    }
+
+    .btn{
+      border:none;
+      cursor:pointer;
+      border-radius:999px;
+      min-height:46px;
+      padding:12px 18px;
+      font-size:14px;
+      font-weight:700;
+      transition:.2s ease;
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    .btn:active{transform:scale(.99)}
+
+    .btn-dark{
+      background:var(--accent);
+      color:#fff;
+      box-shadow:var(--shadow);
+    }
+    .btn-dark:hover{background:#1f1f1f}
+
+    .btn-light{
+      background:#fff;
+      color:var(--text);
+      border:1px solid var(--line);
+    }
+    .btn-light:hover{background:#f0f0f2}
+
+    .hero{
+      padding:26px 0 16px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.25fr .95fr;
+      gap:18px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:var(--r-xl);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .hero-main{padding:26px}
+    .hero-side{padding:22px}
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-size:12px;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      margin-bottom:14px;
+    }
+
+    .eyebrow::before{
+      content:"";
+      width:30px;
+      height:1px;
+      background:#bdbdc3;
+      display:inline-block;
+    }
+
+    .lead{
+      margin:0 0 12px;
+      font-size:clamp(16px,2vw,18px);
+      line-height:1.72;
+      color:#303030;
+    }
+
+    .note{
+      margin-top:14px;
+      padding:14px 16px;
+      border:1px solid var(--line);
+      background:#fafafa;
+      border-radius:16px;
+      color:#4a4a4a;
+      line-height:1.65;
+      font-size:14px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+
+    .stat{
+      padding:16px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fafafa;
+    }
+
+    .stat .num{
+      font-size:clamp(22px,3vw,30px);
+      font-weight:800;
+      letter-spacing:-.03em;
+      margin-bottom:6px;
+    }
+
+    .stat .label{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    .jump{
+      padding:4px 0 18px;
+    }
+
+    .jump-card{
+      padding:22px;
+    }
+
+    .jump-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+
+    .jump-head h2{
+      margin:0;
+      font-size:clamp(22px,3vw,30px);
+      letter-spacing:-.03em;
+    }
+
+    .jump-head p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:14px;
+    }
+
+    .jump-grid{
+      display:grid;
+      grid-template-columns:repeat(10,minmax(0,1fr));
+      gap:10px;
+    }
+
+    .jump-grid a{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:52px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      text-decoration:none;
+      font-weight:800;
+      transition:.2s ease;
+    }
+
+    .jump-grid a:hover{
+      background:var(--accent);
+      color:#fff;
+      border-color:var(--accent);
+      transform:translateY(-1px);
+    }
+
+    .tasks{
+      padding:4px 0 36px;
+    }
+
+    .task{
+      padding:24px;
+      margin-bottom:18px;
+      scroll-margin-top:100px;
+    }
+
+    .task-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+
+    .badges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:var(--soft);
+      font-size:12px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+    }
+
+    .points{
+      padding:8px 12px;
+      border-radius:999px;
+      background:var(--accent);
+      color:#fff;
+      font-size:13px;
+      font-weight:800;
+    }
+
+    .task h2{
+      margin:0 0 12px;
+      font-size:clamp(21px,2.4vw,29px);
+      line-height:1.14;
+      letter-spacing:-.03em;
+    }
+
+    .task p.sub{
+      margin:0 0 16px;
+      color:var(--muted);
+      line-height:1.65;
+      font-size:15px;
+    }
+
+    .question{
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fcfcfc;
+    }
+
+    .question p,
+    .question li,
+    .question td,
+    .question th{
+      font-size:15px;
+      line-height:1.72;
+      color:#2a2a2a;
+    }
+
+    .question p:last-child{margin-bottom:0}
+    .question ul,
+    .question ol{
+      margin:0 0 10px 22px;
+      padding:0;
+    }
+
+    .answer{
+      margin-top:14px;
+      padding:18px;
+      border:1px solid var(--ok-line);
+      background:var(--ok);
+      border-radius:18px;
+    }
+
+    .answer h3{
+      margin:0 0 10px;
+      font-size:16px;
+      letter-spacing:-.02em;
+    }
+
+    .answer p,
+    .answer li{
+      font-size:15px;
+      line-height:1.72;
+      margin:0 0 8px;
+    }
+
+    .answer ul,
+    .answer ol{
+      margin:0 0 0 20px;
+      padding:0;
+    }
+
+    .answer .mini{
+      color:#4f5d51;
+      font-size:13px;
+      margin-top:10px;
+    }
+
+    .table-wrap{
+      width:100%;
+      overflow:auto;
+      -webkit-overflow-scrolling:touch;
+      border-radius:14px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:620px;
+      background:#fff;
+      border:1px solid var(--line);
+    }
+
+    th,td{
+      border-bottom:1px solid var(--line);
+      padding:12px 14px;
+      text-align:left;
+      vertical-align:top;
+    }
+
+    th{
+      background:#f2f2f4;
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+      color:#555;
+    }
+
+    tr:last-child td{border-bottom:none}
+
+    .footer{
+      padding:6px 0 40px;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .hide-answers .answer{display:none}
+
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.42);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:90;
+      padding:16px;
+    }
+
+    .modal.open{display:flex}
+
+    .modal-box{
+      width:min(920px,100%);
+      max-height:90vh;
+      overflow:auto;
+      background:#fff;
+      border-radius:28px;
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow:0 30px 70px rgba(0,0,0,.22);
+      padding:24px;
+    }
+
+    .modal-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:14px;
+      margin-bottom:16px;
+    }
+
+    .modal-head h2{
+      margin:0;
+      font-size:clamp(24px,4vw,32px);
+      line-height:1.08;
+      letter-spacing:-.03em;
+    }
+
+    .close{
+      width:44px;
+      height:44px;
+      min-width:44px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#f3f3f4;
+      font-size:22px;
+      cursor:pointer;
+    }
+
+    .memo-block{
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fafafa;
+      margin-top:16px;
+    }
+
+    .memo-block h3{
+      margin:0 0 10px;
+      font-size:18px;
+    }
+
+    .memo-block p,
+    .memo-block li{
+      line-height:1.7;
+      color:#333;
+    }
+
+    .to-top{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      z-index:40;
+      width:48px;
+      height:48px;
+      border:none;
+      border-radius:999px;
+      background:var(--accent);
+      color:#fff;
+      box-shadow:var(--shadow);
+      font-size:18px;
+      font-weight:800;
+      cursor:pointer;
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(10px);
+      transition:.2s ease;
+    }
+
+    .to-top.show{
+      opacity:1;
+      pointer-events:auto;
+      transform:none;
+    }
+
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .jump-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+    }
+
+    @media (max-width: 760px){
+      .container{width:min(var(--max), calc(100% - 20px))}
+      .topbar-inner{grid-template-columns:1fr}
+      .actions{
+        width:100%;
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+      }
+      .actions .btn{width:100%}
+      .hero-main,.hero-side,.jump-card,.task,.modal-box{padding:18px}
+      .jump-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    }
+
+    @media (max-width: 560px){
+      .actions{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr}
+      .jump-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .task-head{flex-direction:column; align-items:stretch}
+      .modal{padding:8px}
+      .modal-box{
+        width:100%;
+        max-height:calc(100dvh - 16px);
+        border-radius:22px;
+        padding:16px;
+      }
+      .modal-head{
+        position:sticky;
+        top:0;
+        background:#fff;
+        padding-bottom:8px;
+        z-index:2;
+      }
+    }
+
+    @media print{
+      body{background:#fff}
+      .topbar,.jump,.to-top,.modal{display:none !important}
+      .card,.answer,.question{box-shadow:none}
+      .task{break-inside:avoid; page-break-inside:avoid}
+      .container{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <small>История Узбекистана • 11 класс</small>
+        <h1>Билет №8</h1>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-dark" id="openMemo">Памятка</button>
+        <button class="btn btn-light" id="toggleAnswers">Скрыть ответы</button>
+        <button class="btn btn-light" onclick="window.print()">Печать</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="card hero-main">
+          <div class="eyebrow">Полный билет</div>
+          <p class="lead">
+            Этот сайт собран по принципу:
+            <strong>Билет №8 = восьмые задания из Баз вопросов №1–20</strong>.
+          </p>
+          <p class="lead">
+            Внутри уже вписаны ответы, их можно скрывать одной кнопкой.
+            Наверху есть памятка по экзамену, а ниже — быстрый переход по всем 20 базам.
+          </p>
+        </div>
+
+        <div class="card hero-side">
+          <div class="stats">
+            <div class="stat">
+              <div class="num">20</div>
+              <div class="label">заданий в билете</div>
+            </div>
+            <div class="stat">
+              <div class="num">180</div>
+              <div class="label">минут на выполнение</div>
+            </div>
+            <div class="stat">
+              <div class="num">100</div>
+              <div class="label">максимум баллов</div>
+            </div>
+            <div class="stat">
+              <div class="num">1–20</div>
+              <div class="label">8-е задания из всех баз</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jump">
+      <div class="card jump-card">
+        <div class="jump-head">
+          <div>
+            <div class="eyebrow">Навигация</div>
+            <h2>Быстрый переход</h2>
+          </div>
+          <p>Нажми на номер базы, чтобы сразу перейти к нужному заданию.</p>
+        </div>
+        <div class="jump-grid" id="jumpGrid"></div>
+      </div>
+    </section>
+
+    <section class="tasks" id="tasks"></section>
+
+    <div class="footer">
+      Билет №8 • 11 класс • 8-е задания из Баз №1–20
+    </div>
+  </main>
+
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
+  <div class="modal" id="memoModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="memoTitle">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">Памятка</div>
+          <h2 id="memoTitle">Структура экзамена и правила</h2>
+        </div>
+        <button class="close" id="closeMemo" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="memo-block">
+        <h3>Основные параметры</h3>
+        <ul>
+          <li>Всего в комплекте — 20 тестов.</li>
+          <li>На выполнение отводится 180 минут.</li>
+          <li>Максимум — 100 баллов.</li>
+        </ul>
+      </div>
+
+      <div class="memo-block">
+        <h3>Типы заданий</h3>
+        <ul>
+          <li>О1 — открытый тест с кратким ответом</li>
+          <li>О2 — задание на установление соответствия</li>
+          <li>З1 — закрытый тест с множественным выбором</li>
+        </ul>
+      </div>
+
+      <div class="memo-block">
+        <h3>Перевод баллов в оценку</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Баллы (%)</th>
+                <th>Оценка</th>
+                <th>Пояснение</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>0–29</td><td>«2»</td><td>неудовлетворительно</td></tr>
+              <tr><td>30–65</td><td>«3»</td><td>удовлетворительно</td></tr>
+              <tr><td>66–85</td><td>«4»</td><td>хорошо</td></tr>
+              <tr><td>86–100</td><td>«5»</td><td>отлично</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="memo-block">
+        <h3>Что запрещено</h3>
+        <ul>
+          <li>мобильные телефоны</li>
+          <li>смарт-часы</li>
+          <li>планшеты</li>
+          <li>шпаргалки</li>
+          <li>разговоры, подсказки, помощь другим</li>
+          <li>выход без разрешения</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tasks = [
+      {
+        base: "База вопросов №1",
+        type: "О1",
+        points: "2 балла",
+        title: "Лук и стрелы",
+        desc: "Восьмое задание из Базы №1.",
+        question: `
+          <p><strong>8. Какое влияние оказало изобретение лука и стрел на хозяйственную жизнь общества в истории человечества?</strong></p>
+          <ol type="I">
+            <li>Земледелие начало формироваться как основная отрасль хозяйства.</li>
+            <li>Повысилась эффективность охоты, расширились источники пищи.</li>
+            <li>Это в дальнейшем создало предпосылки для возникновения земледелия.</li>
+          </ol>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>II</strong></p>
+        `
+      },
+      {
+        base: "База вопросов №2",
+        type: "З1",
+        points: "6 баллов",
+        title: "Канишка",
+        desc: "Восьмое задание из Базы №2.",
+        question: `
+          <p><strong>8. Определите, какое из следующих утверждений не относится ко времени правления Канишки.</strong></p>
+          <ol type="I">
+            <li>В период его правления Кушанское царство достигло наивысшего расцвета.</li>
+            <li>В государстве возводились новые города.</li>
+            <li>Были налажены торговые и дипломатические отношения с Индией, Китаем и Римской империей.</li>
+            <li>Афганистан и Кашмир были присоединены к Кушанскому государству.</li>
+          </ol>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>III</strong></p>
+        `
+      },
+      {
+        base: "База вопросов №3",
+        type: "О2",
+        points: "6 баллов",
+        title: "Религии раннего Средневековья",
+        desc: "Восьмое задание из Базы №3.",
+        question: `
+          <p><strong>8. Установите соответствия.</strong></p>
+          <p><strong>I. Монийская религия &nbsp;&nbsp; II. Шаманизм</strong></p>
+          <ul style="list-style:none; margin-left:0;">
+            <li><strong>A</strong> Считалась религией, верующей в бога Кок Тенгри, создавшего Вселенную из ничего.</li>
+            <li><strong>B</strong> Храмы, относящиеся к этой религии, сохранились в поселении Сурхкотал в Афганистане.</li>
+            <li><strong>C</strong> Согласно учению, основой бытия является противостояние добра и зла, света и тьмы.</li>
+            <li><strong>D</strong> Его святилище находится в Ойбуйиркале в Хорезме.</li>
+          </ul>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>I — C</strong></p>
+          <p><strong>II — A</strong></p>
+          <p class="mini">B и D здесь выступают как лишние пункты.</p>
+        `
+      },
+      {
+        base: "База вопросов №4",
+        type: "О2",
+        points: "6 баллов",
+        title: "Мульки хос и суюргал",
+        desc: "Восьмое задание из Базы №4.",
+        question: `
+          <p><strong>8. Установите соответствия.</strong></p>
+          <p><strong>1. Мульки хос (Саманиды) &nbsp;&nbsp; 2. Земли суюргал (монголы)</strong></p>
+          <ul style="list-style:none; margin-left:0;">
+            <li>a) собственники, владевшие такими землями, освобождались от налогов и платежей;</li>
+            <li>b) земли, находившиеся в ведении высшего духовенства и сайидов;</li>
+            <li>c) в Чагатайском улусе существовали земли, принадлежавшие правителям и наместникам;</li>
+            <li>d) государству уплачивался налог ушр в размере 1/10 от урожая;</li>
+            <li>e) состоявшие в основном из богарных и предгорных земель;</li>
+            <li>f) эти земли передавались по наследству из поколения в поколение.</li>
+          </ul>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>1 — d, e</strong></p>
+          <p><strong>2 — a, c, f</strong></p>
+          <p class="mini">Пункт b здесь лишний.</p>
+        `
+      },
+      {
+        base: "База вопросов №5",
+        type: "О2",
+        points: "6 баллов",
+        title: "Дополните таблицу",
+        desc: "Восьмое задание из Базы №5.",
+        question: `
+          <p><strong>8. Дополните таблицу верными ответами.</strong></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Год</th><th>Личность</th><th>Сведения</th></tr></thead>
+              <tbody>
+                <tr><td>1370 год</td><td>Амир Темур</td><td>A</td></tr>
+                <tr><td>1582 год</td><td>B</td><td>В Севилье вышла книга «Воспоминания»</td></tr>
+                <tr><td>C</td><td>Шохрух</td><td>Положив конец почти пятилетней междоусобной борьбе и восстаниям, он установил свое господство в Мавераннахре и Хорасане.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>1. Клавихо.<br>
+          2. Правитель Египта вынудил Баркука сдаться.<br>
+          3. 1409 г.<br>
+          4. Христофор Морло.<br>
+          5. Он встретился с Сайидом Баракой и удостоился чести получить от него атрибуты власти.<br>
+          6. 1412 г.</p>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>A — 5</strong></p>
+          <p><strong>B — 1</strong></p>
+          <p><strong>C — 3</strong></p>
+        `
+      },
+      {
+        base: "База вопросов №6",
+        type: "З1",
+        points: "6 баллов",
+        title: "Убайдуллахан II",
+        desc: "Восьмое задание из Базы №6.",
+        question: `
+          <p><strong>8. Определите меры, которые предпринял правитель аштарханидов Убайдуллахан II для укрепления центральной власти.</strong></p>
+          <ul style="list-style:none; margin-left:0;">
+            <li><strong>a)</strong> лишил льготы от уплаты налогов крупных землевладельцев и духовенство;</li>
+            <li><strong>b)</strong> увеличил сумму налога и обязательств, лишив танходоров владений и имений, которые сам же и дарил;</li>
+            <li><strong>c)</strong> выпустил Тарханский ярлык и освободил население от уплаты таможенных пошлин с торговых доходов;</li>
+            <li><strong>d)</strong> снизил размер дани и запретил привлечение ремесленников к принудительному труду.</li>
+          </ul>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>Верные варианты:</strong> a, b</p>
+        `
+      },
+      {
+        base: "База вопросов №7",
+        type: "О2",
+        points: "6 баллов",
+        title: "Города Хива и Коканд",
+        desc: "Восьмое задание из Базы №7.",
+        question: `
+          <p><strong>8. Сравните исторические события, связанные с данными городами, используя диаграмму Венна.</strong></p>
+          <p><strong>I. Город Хива &nbsp;&nbsp; II. Город Коканд</strong></p>
+          <ul style="list-style:none; margin-left:0;">
+            <li><strong>a)</strong> с XV века стал центром Хивинского ханства;</li>
+            <li><strong>b)</strong> в городе было 38 караван-сараев, ежегодно прибывало 12–15 тысяч верблюдов с товарами;</li>
+            <li><strong>c)</strong> в 1842 году город был окружен прочной стеной;</li>
+            <li><strong>d)</strong> возле древней крепости Кухна-Арк города возвышается минарет, известный как Калта-Минор;</li>
+            <li><strong>e)</strong> поскольку город был разделен на 12 кварталов, вход в город осуществлялся через 12 ворот.</li>
+          </ul>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>I. Хива</strong> — a, d</p>
+          <p><strong>II. Коканд</strong> — b, c, e</p>
+        `
+      },
+      {
+        base: "База вопросов №8",
+        type: "З1",
+        points: "6 баллов",
+        title: "Событие и результат",
+        desc: "Восьмое задание из Базы №8.",
+        question: `
+          <p><strong>8. Определите, верно или неверно указано соответствие между событием и его результатом.</strong></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>№</th><th>Событие</th><th>Результат</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>В результате нашествий Чингисхана в 20-х годах XIII века на каракалпаков.</td><td>Государство со столицей в городе Кердер было ликвидировано.</td></tr>
+                <tr><td>2</td><td>Россия и Кокандское ханство претендовали на покровительство казахам Среднего жуза.</td><td>Кокандско-российские отношения в 1825 году закончилось неудачей.</td></tr>
+                <tr><td>3</td><td>Алимхан провел военную реформу и сформировал регулярное войско.</td><td>Территории Ахангаранской долины, Чимкента, Сайрама, Туркестана вошли в состав Кокандского ханства.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>1 — верно</strong></p>
+          <p><strong>2 — верно</strong></p>
+          <p><strong>3 — верно</strong></p>
+        `
+      },
+      {
+        base: "База вопросов №9",
+        type: "З1",
+        points: "6 баллов",
+        title: "Событие и результат",
+        desc: "Восьмое задание из Базы №9.",
+        question: `
+          <p><strong>8. Определите, верно или неверно указано соответствие между событием и его результатом.</strong></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Событие</th><th>Результат</th></tr></thead>
+              <tbody>
+                <tr><td>1. В 1879 году Англия захватила часть территории Афганистана.</td><td>Для англичан открылся путь к завоеванию Средней Азии.</td></tr>
+                <tr><td>2. Эмир Бухары в течение 10 дней не выполнил условие выплаты контрибуции в размере 100 тысяч рублей.</td><td>Н. Крыжановский приказал своим войскам начать наступление против эмирата.</td></tr>
+                <tr><td>3. Царская Россия устанавливала свое господство в Туркестане на протяжении более 20 лет.</td><td>На захваченных территориях были образованы четыре области, которые были включены в состав Туркестанского генерал-губернаторства.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>1 — неверно</strong></p>
+          <p><strong>2 — верно</strong></p>
+          <p><strong>3 — верно</strong></p>
+        `
+      },
+      {
+        base: "База вопросов №10",
+        type: "З1",
+        points: "6 баллов",
+        title: "Хронологическая последовательность",
+        desc: "Восьмое задание из Базы №10.",
+        question: `
+          <p><strong>8. Определите хронологическую последовательность.</strong></p>
+          <ul style="list-style:none; margin-left:0;">
+            <li><strong>a)</strong> Движение джадидов в Бухаре начало формироваться как политическая организация;</li>
+            <li><strong>b)</strong> В Бухарском эмирате открылась первая новометодная школа;</li>
+            <li><strong>c)</strong> Просветительское движение в Туркестане перешло во вторую стадию — движение политического характера.</li>
+          </ul>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>Правильная последовательность:</strong> b → c → a</p>
+        `
+      },
+      {
+        base: "База вопросов №11",
+        type: "З1",
+        points: "6 баллов",
+        title: "Изменения в Бухаре в 80-х годах XIX века",
+        desc: "Восьмое задание из Базы №11.",
+        question: `
+          <p><strong>8. Определите изменения, которые произошли в Бухаре в 80-х годах XIX века после того, как Бухарский эмират стал зависимым от царской России.</strong></p>
+          <ul style="list-style:none; margin-left:0;">
+            <li><strong>a)</strong> начали свою деятельность отделения Сибирского торгового банка, почтово-телеграфная контора;</li>
+            <li><strong>b)</strong> был создан синдикат «А-Мета», объединивший капитал Русско-Азиатского банка и Мадьяра-Баккалова;</li>
+            <li><strong>c)</strong> в 15 км от Бухары была построена железнодорожная станция «Новая Бухара», а также возведены дворец эмира и резиденция Российского политического агентства;</li>
+            <li><strong>d)</strong> были построены два хлопкоочистительных завода и две гостиницы в европейском стиле.</li>
+          </ul>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>Верные варианты:</strong> a, c, d</p>
+        `
+      },
+      {
+        base: "База вопросов №12",
+        type: "О1",
+        points: "2 балла",
+        title: "Газета «Тараккий»",
+        desc: "Восьмое задание из Базы №12.",
+        question: `
+          <p><strong>8. Какой аспект деятельности джадидов отражает издание газеты «Тараккий» («Прогресс»)?</strong></p>
+          <ol type="I">
+            <li>Направление деятельности газеты исключительно на совершенствование системы местного управления.</li>
+            <li>Укрепление и пропаганда исключительно религиозных взглядов через прессу.</li>
+            <li>Пропаганда просвещения и национального самосознания через прессу.</li>
+          </ol>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>III</strong></p>
+        `
+      },
+      {
+        base: "База вопросов №13",
+        type: "З1",
+        points: "6 баллов",
+        title: "Требования младохивинцев",
+        desc: "Восьмое задание из Базы №13.",
+        question: `
+          <p><strong>8. Младохивинцы потребовали от Асфандиярхана подписать манифест о проведении реформ. Определите, какие из приведённых ниже положений соответствовали требованиям младохивинцев.</strong></p>
+          <ul style="list-style:none; margin-left:0;">
+            <li><strong>a)</strong> отмена запрета, наложенного на Туркестанский Центральный Совет мусульман;</li>
+            <li><strong>b)</strong> роспуск Хорезмской коммунистической партии и изгнание советов из ханства;</li>
+            <li><strong>c)</strong> открытие школ по всему ханству для бесплатного обучения детей;</li>
+            <li><strong>d)</strong> полное прекращение абсолютной власти хана и его правительства.</li>
+          </ul>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>Верные варианты:</strong> c, d</p>
+        `
+      },
+      {
+        base: "База вопросов №14",
+        type: "О1",
+        points: "2 балла",
+        title: "Политика «военного коммунизма»",
+        desc: "Восьмое задание из Базы №14.",
+        question: `
+          <p><strong>8. Какое общее влияние на жизнь населения края оказала реализация политики «военного коммунизма» в Туркестане?</strong></p>
+          <ol type="I">
+            <li>В результате принудительной централизации экономических ресурсов уровень жизни населения снизился, усилились голод и социальная напряжённость.</li>
+            <li>При сохранении рыночных отношений был усилен государственный контроль и обеспечено экономическое равновесие.</li>
+            <li>В сельском хозяйстве увеличился излишек продукции, и население было полностью обеспечено продовольствием.</li>
+          </ol>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>I</strong></p>
+        `
+      },
+      {
+        base: "База вопросов №15",
+        type: "З1",
+        points: "6 баллов",
+        title: "Коллективизация",
+        desc: "Восьмое задание из Базы №15.",
+        question: `
+          <p><strong>8. Определите меры, которые применялись к дехканским хозяйствам, не вступившим в колхозы во время политики коллективизации, проводившейся в 30-е годы XX века.</strong></p>
+          <ul style="list-style:none; margin-left:0;">
+            <li><strong>a)</strong> государство взяло на себя распределение продовольственных и промышленных товаров;</li>
+            <li><strong>b)</strong> угрожали прекращением поставки промышленных товаров;</li>
+            <li><strong>c)</strong> крестьян предупреждали о привлечении к принудительному труду;</li>
+            <li><strong>d)</strong> увеличением налогов и ссылкой с места жительства.</li>
+          </ul>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>Верные варианты:</strong> b, d</p>
+        `
+      },
+      {
+        base: "База вопросов №16",
+        type: "О1",
+        points: "2 балла",
+        title: "Стремление к независимости после августа 1991 года",
+        desc: "Восьмое задание из Базы №16.",
+        question: `
+          <p><strong>8. Какое изменение наглядно показывает усиление стремления Узбекистана к независимости после августовских событий в Москве в 1991 году?</strong></p>
+          <ol type="I">
+            <li>Полное подчинение воинских формирований центру.</li>
+            <li>Расширение полномочий центральных органов управления СССР.</li>
+            <li>Переход систем внутренних дел и государственной безопасности в ведение Республики.</li>
+          </ol>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>III</strong></p>
+        `
+      },
+      {
+        base: "База вопросов №17",
+        type: "О1",
+        points: "2 балла",
+        title: "Высший орган исполнительной власти",
+        desc: "Восьмое задание из Базы №17.",
+        question: `
+          <p><strong>8. Определите название высшего органа исполнительной власти Республики Узбекистан.</strong></p>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>Кабинет Министров Республики Узбекистан</strong></p>
+        `
+      },
+      {
+        base: "База вопросов №18",
+        type: "З1",
+        points: "6 баллов",
+        title: "Изменения в системе обучения 1-х классов",
+        desc: "Восьмое задание из Базы №18.",
+        question: `
+          <p><strong>8. Определите, какие изменения были введены в системе обучения учащихся 1-х классов в 1996–1998 учебных годах.</strong></p>
+          <ul style="list-style:none; margin-left:0;">
+            <li><strong>a)</strong> обучение стало проводиться на основе латинской графики;</li>
+            <li><strong>b)</strong> английский и французский языки стали обязательными предметами;</li>
+            <li><strong>c)</strong> было введено ежегодное бесплатное обеспечение учебниками и учебными принадлежностями;</li>
+            <li><strong>d)</strong> начальные классы были открыты также в вечерних школах густонаселенных районов.</li>
+          </ul>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>Верные варианты:</strong> a, c</p>
+        `
+      },
+      {
+        base: "База вопросов №19",
+        type: "З1",
+        points: "6 баллов",
+        title: "Хронологическая последовательность",
+        desc: "Восьмое задание из Базы №19.",
+        question: `
+          <p><strong>8. Определите хронологическую последовательность событий из истории нашей страны.</strong></p>
+          <ol>
+            <li>было широко отмечено тысячелетие Хорезмской академии Мамуна;</li>
+            <li>был принят специальный указ Президента, гарантирующий мусульманам совершения паломничества Хадж;</li>
+            <li>на основании указа Президента праздник Навруз был восстановлен и стал отмечаться как всенародный праздник.</li>
+          </ol>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>Правильная последовательность:</strong> 3 → 2 → 1</p>
+        `
+      },
+      {
+        base: "База вопросов №20",
+        type: "О2",
+        points: "6 баллов",
+        title: "СНГ и ЮНЕСКО",
+        desc: "Восьмое задание из Базы №20.",
+        question: `
+          <p><strong>8. Выберите вариант с верным соответствием.</strong></p>
+          <p><strong>1. СНГ &nbsp;&nbsp; 2. ЮНЕСКО</strong></p>
+          <ul style="list-style:none; margin-left:0;">
+            <li><strong>a)</strong> 29 октября 1993 года в Париже состоялась церемония принятия Узбекистана в члены организации;</li>
+            <li><strong>b)</strong> в 2005 году Туркменистан вышел из официальных членов организации и получил статус наблюдателя содружества;</li>
+            <li><strong>c)</strong> Ш. Мирзиёев впервые выступил с речью на 72-й сессии организации;</li>
+            <li><strong>d)</strong> на саммите в Ташкенте в 2016 году был подписан меморандум об обязательствах Индии и Пакистана по получению статуса государств-членов организации.</li>
+          </ul>
+        `,
+        answer: `
+          <h3>Ответ</h3>
+          <p><strong>1. СНГ</strong> — b</p>
+          <p><strong>2. ЮНЕСКО</strong> — a</p>
+          <p class="mini">Пункты c и d относятся к другим международным площадкам.</p>
+        `
+      }
+    ];
+
+    const tasksWrap = document.getElementById('tasks');
+    const jumpGrid = document.getElementById('jumpGrid');
+
+    function renderJump(){
+      jumpGrid.innerHTML = tasks.map((t, i) => `
+        <a href="#task-${i+1}" aria-label="Перейти к заданию ${i+1}">${i+1}</a>
+      `).join('');
+    }
+
+    function renderTasks(){
+      tasksWrap.innerHTML = tasks.map((t, i) => `
+        <article class="card task" id="task-${i+1}">
+          <div class="task-head">
+            <div class="badges">
+              <span class="badge">${t.base}</span>
+              <span class="badge">${t.type}</span>
+            </div>
+            <span class="points">${t.points}</span>
+          </div>
+          <h2>${i+1}. ${t.title}</h2>
+          <p class="sub">${t.desc}</p>
+          <div class="question">${t.question}</div>
+          <div class="answer">${t.answer}</div>
+        </article>
+      `).join('');
+    }
+
+    renderJump();
+    renderTasks();
+
+    const memoModal = document.getElementById('memoModal');
+    const openMemo = document.getElementById('openMemo');
+    const closeMemo = document.getElementById('closeMemo');
+    const toggleAnswers = document.getElementById('toggleAnswers');
+    const toTop = document.getElementById('toTop');
+
+    let answersHidden = false;
+
+    function openModal(){
+      memoModal.classList.add('open');
+      memoModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModalFn(){
+      memoModal.classList.remove('open');
+      memoModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    openMemo.addEventListener('click', openModal);
+    closeMemo.addEventListener('click', closeModalFn);
+
+    memoModal.addEventListener('click', (e)=>{
+      if(e.target === memoModal) closeModalFn();
+    });
+
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape') closeModalFn();
+    });
+
+    toggleAnswers.addEventListener('click', ()=>{
+      answersHidden = !answersHidden;
+      document.body.classList.toggle('hide-answers', answersHidden);
+      toggleAnswers.textContent = answersHidden ? 'Показать ответы' : 'Скрыть ответы';
+    });
+
+    window.addEventListener('scroll', ()=>{
+      if(window.scrollY > 450){
+        toTop.classList.add('show');
+      }else{
+        toTop.classList.remove('show');
+      }
+    }, {passive:true});
+
+    toTop.addEventListener('click', ()=>{
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>
